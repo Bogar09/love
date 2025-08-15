@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.heart-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    padding-top: 150px; /* Antes era 50px, subimos a 150px para bajar el corazón */
+}
+
+.heart-container {
+    position: relative;
+    width: 800px;
+    height: 700px;
+    clip-path: path('M400,160 C400,70 560,70 560,160 C560,250 400,350 400,470 C400,350 240,250 240,160 C240,70 400,70 400,160 Z');
+    overflow: visible;
+    transform: scale(2) translateY(50px); /* Mueve todo el corazón un poco hacia abajo */
+    border: 2px solid rgba(255, 50, 100, 0.6);
+    box-shadow: 0 0 80px rgba(255, 0, 100, 0.4);
+}
+
+
+
+
+/* Palabras más grandes */
+.word {
+    position: absolute;
+    color: #ff2d75;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 0 0 8px #ff2d75;
+    animation: fall linear infinite;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+/* Fotos más grandes */
+.photo {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    animation: fall linear infinite;
+    box-shadow: 0 0 15px rgba(255, 100, 150, 0.8);
+    z-index: 2;
+    opacity: 0.85;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(600px); /* Ajustado a la nueva altura */
+    }
+}
